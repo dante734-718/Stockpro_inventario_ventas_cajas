@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockPro | Control de stock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loginView" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand brand-center"><span class="brand-mark">S</span><span>Stock<span class="brand-accent">Pro</span></span></div>
+      <h1>Bienvenido</h1>
+      <p class="muted">Ingresá para administrar tu inventario</p>
+      <label for="loginUser">Usuario</label>
+      <input id="loginUser" type="text" placeholder="admin" required>
+      <label for="loginPass">Contraseña</label>
+      <input id="loginPass" type="password" placeholder="1234" required>
+      <button class="btn btn-primary full" type="submit">Iniciar sesión</button>
+      <small class="hint">Demo: usuario <b>admin</b> · contraseña <b>1234</b></small>
+    </form>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>Stock<span class="brand-accent">Pro</span></span></div>
+      <p class="side-label">MENÚ PRINCIPAL</p>
+      <nav>
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="productos"><span>▤</span> Productos</button>
+        <button class="nav-link" data-page="proveedores"><span>♙</span> Proveedores</button>
+        <button class="nav-link" data-page="movimientos"><span>↕</span> Movimientos</button>
+        <button class="nav-link" data-page="caja"><span>$</span> Caja</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Sistema local activo</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="muted small">PANEL DE ADMINISTRACIÓN</span><h2 id="pageTitle">Dashboard</h2></div>
+        <div class="user-area"><div class="avatar">A</div><div><b>Administrador</b><small>Usuario demo</small></div><button id="logoutBtn" class="btn btn-light">Salir</button></div>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><h1>¡Hola! 👋</h1><p>Resumen de inventario, ventas y caja.</p></div><span class="date-label" id="todayLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">▤</div><p>Total de productos</p><strong id="statProducts">0</strong><small>Productos registrados</small></article>
+          <article class="stat-card"><div class="stat-icon green">▣</div><p>Unidades en stock</p><strong id="statUnits">0</strong><small>Unidades disponibles</small></article>
+          <article class="stat-card"><div class="stat-icon orange">⚠</div><p>Stock bajo</p><strong id="statLow">0</strong><small>Requieren reposición</small></article>
+          <article class="stat-card"><div class="stat-icon purple">$</div><p>Valor del inventario</p><strong id="statValue">$0</strong><small>Precio × cantidad</small></article>
+          <article class="stat-card"><div class="stat-icon green">$</div><p>Ventas de hoy</p><strong id="statSales">$0</strong><small>Ingresos registrados hoy</small></article>
+          <article class="stat-card"><div class="stat-icon blue">▣</div><p>Ventas realizadas</p><strong id="statSalesCount">0</strong><small>Operaciones de hoy</small></article>
+        </div>
+        <div class="content-card">
+          <div class="card-heading"><div><h3>Productos con stock bajo</h3><p>Productos que necesitan reposición</p></div><button class="btn btn-primary" data-goto="productos">Ver productos</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Código</th><th>Stock actual</th><th>Stock mínimo</th><th>Estado</th></tr></thead><tbody id="lowStockTable"></tbody></table></div>
+        </div>
+        <div class="content-card">
+          <div class="card-heading"><div><h3>Últimos movimientos</h3><p>Entradas y salidas recientes</p></div><button class="btn btn-light" data-goto="movimientos">Ver historial</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Detalle</th></tr></thead><tbody id="recentMovements"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="productosPage" class="page hidden">
+        <div class="page-intro"><div><h1>Productos</h1><p>Administrá los artículos de tu inventario.</p></div><button id="newProductBtn" class="btn btn-primary">＋ Nuevo producto</button></div>
+        <div class="content-card">
+          <div class="toolbar"><input id="searchProduct" type="search" placeholder="Buscar por nombre o código..."><select id="filterStock"><option value="todos">Todos los estados</option><option value="bajo">Stock bajo</option><option value="normal">Stock normal</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Código</th><th>Categoría</th><th>Proveedor</th><th>Stock</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="proveedoresPage" class="page hidden">
+        <div class="page-intro"><div><h1>Proveedores</h1><p>Contactos de quienes abastecen tu negocio.</p></div><button id="newProviderBtn" class="btn btn-primary">＋ Nuevo proveedor</button></div>
+        <div class="content-card"><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Contacto</th><th>Teléfono</th><th>Email</th><th>Acciones</th></tr></thead><tbody id="providersTable"></tbody></table></div></div>
+      </section>
+
+      <section id="movimientosPage" class="page hidden">
+        <div class="page-intro"><div><h1>Movimientos</h1><p>Historial de entradas y salidas de mercadería.</p></div><button id="newMovementBtn" class="btn btn-primary">＋ Registrar movimiento</button></div>
+        <div class="content-card"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th></tr></thead><tbody id="movementsTable"></tbody></table></div></div>
+      </section>
+      <section id="cajaPage" class="page hidden">
+        <div class="page-intro"><div><h1>Caja</h1><p>Ventas del día y cierres de caja.</p></div><button id="closeCashBtn" class="btn btn-primary">Cerrar caja del día</button></div>
+        <div class="stats-grid cash-grid">
+          <article class="stat-card"><div class="stat-icon green">$</div><p>Total vendido hoy</p><strong id="cashTodayTotal">$0</strong><small>Ventas del día</small></article>
+          <article class="stat-card"><div class="stat-icon blue">▣</div><p>Operaciones de hoy</p><strong id="cashTodayCount">0</strong><small>Ventas registradas</small></article>
+          <article class="stat-card"><div class="stat-icon purple">✓</div><p>Estado de caja</p><strong id="cashStatus">Abierta</strong><small id="cashStatusDetail">Día en curso</small></article>
+        </div>
+        <div class="content-card"><div class="card-heading"><div><h3>Ventas del día</h3><p>Detalle de productos vendidos</p></div></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Productos</th><th>Importe</th><th>Detalle</th></tr></thead><tbody id="cashSalesTable"></tbody></table></div></div>
+        <div class="content-card"><div class="card-heading"><div><h3>Cierres de caja</h3><p>Resumen de días cerrados</p></div></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas</th><th>Operaciones</th><th>Estado</th></tr></thead><tbody id="cashClosuresTable"></tbody></table></div></div>
+      </section>
+
+      <footer>StockPro · Proyecto educativo de control de inventario</footer>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">Formulario</h3><button id="closeModal" class="close-btn">×</button></div><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" id="cancelModal" class="btn btn-light">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div></form></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="js/scripts.js"></script>
+</body>
+</html>
